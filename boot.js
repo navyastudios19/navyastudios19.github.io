@@ -4,4 +4,4 @@ document.body.classList.add('wt');
 (async()=>{const edit=new URLSearchParams(location.search).has('edit');let c=null;try{c=JSON.parse(localStorage.getItem('ns-site'))}catch{}
 for(let n=0;!window.SITE_GET&&n<30;n++)await new Promise(r=>setTimeout(r,40));const get=window.SITE_GET||Promise.resolve(null);get.then(d=>{if(d)try{localStorage.setItem('ns-site',JSON.stringify(d))}catch{}});
 window.SITE_OWN=await Promise.race([get,new Promise(r=>setTimeout(r,edit?12000:c?500:1300,null))])||c||{};
-const s=document.createElement('script');s.src='main.js?v=1b2d893f';s.onload=s.onerror=()=>document.body.classList.remove('wt');document.body.append(s)})();
+const s=document.createElement('script');s.src='main.js?v=301e6b3b';s.onload=s.onerror=()=>document.body.classList.remove('wt');document.body.append(s)})();
