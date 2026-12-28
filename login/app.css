@@ -49,3 +49,12 @@ dialog{width:min(620px,100% - 24px);max-height:88vh;overflow:auto;padding:14px;b
 .led .pl small{display:block;color:var(--mute);font-size:13px}
 .led .pl+.bill{border-top:1px solid var(--line)}
 .pf{display:grid;gap:12px}
+.led .hi{table-layout:fixed;font-size:14.5px}
+.led .hi th{background:#24181b;color:var(--ink);font-weight:650}
+.led .hi th,.led .hi td{padding:9px 8px}
+.led .hi th:first-child{width:92px}
+.led .hi th:nth-child(2){width:84px}
+.led .hi small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.led .hi b{font-weight:650}
+.led .hi .bad{color:#ff8295}
+.btn.hd{min-height:36px;padding:0 10px;margin:6px 0 0;width:auto;font-size:13px;background:none;border:1px solid #7a3541;color:#ff9aa8}
