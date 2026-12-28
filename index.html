@@ -26,6 +26,7 @@ header img{width:104px;height:auto}header nav{display:flex;gap:30px;align-items:
 #sb{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 11px;border-radius:99px;border:1px solid #ffffff5c;background:#0000004d;font-weight:500;font-size:15px}#sb .ic{width:19px;height:19px}#sb:hover,#ob:hover{color:var(--red)}#ob{display:flex;align-items:center;min-height:44px}#ob .ic{width:23px;height:23px}
 #nw{position:absolute!important;z-index:2;top:76px;right:var(--g);display:flex;align-items:center;gap:9px;width:min(168px,48vw);padding:7px 12px 8px 9px;border-radius:14px;border:1px solid #ff0a2bb8;background:linear-gradient(140deg,#5a0412eb,#150206eb);animation:pop 2.4s ease-in-out infinite;transform-origin:100% 0}#nw .bl{flex:none;width:25px;height:25px;color:#ffd34d;transform-origin:50% 8%;animation:bell 1.7s ease-in-out infinite}#nw .bl path{fill:#ffc62e;stroke:#ffc62e}#nw b{display:block;font-size:14.5px;line-height:1.15;font-weight:680}#nw small{display:block;font-size:12px;line-height:1.3;color:#f3dfe3;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;transition:opacity .3s}
 @keyframes bell{0%,100%{rotate:0deg}12%{rotate:20deg}28%{rotate:-17deg}44%{rotate:13deg}60%{rotate:-9deg}76%{rotate:4deg}}@keyframes pop{0%,55%,100%{scale:1;box-shadow:0 0 0 0 #ff0a2b99}18%{scale:1.075;box-shadow:0 0 0 9px #ff0a2b00}32%{scale:.985}}
+@media(max-width:899px){#nw{top:68px;width:124px;gap:7px;padding:5px 9px 6px 7px;border-radius:12px}#nw .bl{width:19px;height:19px}#nw b{font-size:13px}#nw small{font-size:11px;line-height:1.25}}
 @media(min-width:900px){#nw{top:104px;width:276px;padding:11px 18px 12px 14px;gap:13px}#nw .bl{width:32px;height:32px}#nw b{font-size:18px}#nw small{font-size:14px}}@media(prefers-reduced-motion:reduce){#nw,#nw .bl{animation:none}}
 .sheet{width:100%;max-width:640px;height:100dvh;max-height:none;margin:0 auto;padding:0;border:0;background:#0d0507;color:var(--ink);overflow:hidden}.sheet[open]{display:flex;flex-direction:column}.sheet::backdrop{background:#000000d1}.sheet .hd{display:flex;align-items:center;gap:14px;padding:14px 20px 12px;border-bottom:1px solid #ffffff24}.sheet .hd h3{flex:1;margin:0;font:600 21px/1.3 Archivo,Arial,sans-serif}.sheet .x{min-height:44px;font-weight:600;color:var(--red)}.sheet .bd{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:8px 20px 40px}
 @media(min-width:900px){.sheet{height:min(84dvh,820px);margin:auto;border:1px solid #ffffff38;border-radius:24px}}
@@ -225,6 +226,6 @@ footer{padding:0 var(--g) 40px;display:grid;justify-items:center;gap:34px}footer
 <dialog id="owner" class="sheet" aria-labelledby="oh"><div class="hd"><h3 id="oh">Website control</h3><button class="x">Close</button></div><div class="bd"></div></dialog>
 <dialog id="serv" aria-labelledby="sh"><div class="top"><h3 id="sh">Choose a service</h3><button type="button" class="x">Close</button></div><div class="ls"></div></dialog>
 <dialog id="view" aria-label="Picture"><button>Close</button><div style="height:100%"></div></dialog>
-<script src="content.js?v=3616fd79"></script>
-<script src="boot.js?v=3616fd79"></script>
+<script src="content.js?v=6feb429b"></script>
+<script src="boot.js?v=6feb429b"></script>
 </body></html>
