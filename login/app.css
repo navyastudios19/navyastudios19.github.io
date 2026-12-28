@@ -1,6 +1,6 @@
 @font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:dark;--red:#ff0a2b;--bg:#080506;--card:#161011;--in:#0f0a0b;--ink:#f7f3f4;--mute:#b5abae;--line:#352a2d;--ok:#5fd08a;--warn:#ffc15e;--r:16px}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:radial-gradient(120% 60% at 100% 0,#3a0710 0,transparent 62%) no-repeat,var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;min-height:100vh;min-height:100dvh}
 button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
 h1,h2,h3,p{margin:0;overflow-wrap:anywhere}h1{font-size:26px;line-height:1.2;font-weight:700}h2{font-size:19px;line-height:1.3;font-weight:650;margin:28px 0 12px}h3{font-size:17px;line-height:1.35;font-weight:650}
