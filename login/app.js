@@ -50,7 +50,7 @@ const people = () => run(db.from('people').select('*').order('name'));
 /* ---- pages ---- */
 const PAGE = {
 async home() { const n = (await bellNow()).filter(x => !x.read_at).slice(0, 3);
-  return [h('h1', 'Hello, ' + me.name), h('p.sub', { owner: 'Owner login', employee: 'Employee login', customer: 'Customer login' }[me.role]),
+  return [h('h1', 'Hello, ' + me.name), h('p.sub', { owner: 'Executive Suite', employee: 'Studio Crew', customer: 'Client Lounge' }[me.role]),
     n.length ? [h('h2', 'New for you'), n.map(note)] : null,
     h('div.tiles', TILES().map(([p, i, t, , s]) => h('a.tile', { href: '#/' + p }, ic(i), h('span', t, s && h('small', s)))))] },
 
@@ -154,25 +154,25 @@ const call = async (d, x = {}) => { const { data: { session } } = await db.auth.
   r = await f(URL_ + '/functions/v1/portal', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY, ...(session ? { Authorization: 'Bearer ' + session.access_token } : {}) }, body: JSON.stringify({ do: d, ...x }) });
   const j = await r.json().catch(() => ({})); if (!r.ok) throw Error(j.error || 'It did not work. Please try again.'); return j };
 /* ---- three doors: customer, employee, owner ---- */
-const ROLE = { customer: ['Customer login', 'See your order, payments, photos and videos.', 'cam'], employee: ['Employee login', 'See your work, salary and leaves.', 'people'], owner: ['Owner login', 'Everything about Navya Studios and the website.', 'key'] };
+const ROLE = { customer: ['Customer Login', 'See your order, payments, photos and videos.', 'cam', 'Client Lounge'], employee: ['Employee Login', 'See your work, salary and leaves.', 'people', 'Studio Crew'], owner: ['Owner Login', 'Everything about Navya Studios and the website.', 'key', 'Executive Suite'] };
 const door = (...k) => { $('#toast').classList.remove('on'); app.replaceChildren(h('main.door', h('a', { href: '/', 'aria-label': 'Navya Studios website' }, h('img', { src: 'logo.svg', alt: 'Navya Studios' })), ...k)) };
 const back = (t, f) => h('button.back', { type: 'button', style: 'justify-self:start;margin:0', onclick: f }, ic('back'), t);
 const pass = (l, name, ac) => { const w = field(l, name, { type: 'password', required: true, minlength: ac == 'new-password' ? 8 : null, autocomplete: ac }), i = w.querySelector('input'); return [w, h('button.hint', { type: 'button', style: 'justify-self:start;min-height:44px;margin-top:-10px;text-decoration:underline', onclick: e => { const s = i.type == 'password'; i.type = s ? 'text' : 'password'; e.currentTarget.textContent = s ? 'Hide password' : 'Show password' } }, 'Show password')] };
 const plain = (kids, send, f) => { const F = form(kids, send, f); F.className = ''; F.style.cssText = 'display:grid;gap:16px'; return F };
 const codeBox = () => field('Code', 'code', { inputmode: 'numeric', autocomplete: 'one-time-code', required: true, maxlength: 7, placeholder: '6 numbers', pattern: '[0-9 ]{6,7}' });
-const choose = () => { document.title = 'Navya Studios login'; door(h('h1', 'Choose your login'), ...Object.entries(ROLE).map(([r, [t, s, i]]) => h('a.card.pick', { href: '#' + r }, ic(i), h('span', h('b', t), h('span.sub', s)), ic('next'))), h('a.btn.line', { href: '/' }, 'Go to the website')) };
+const choose = () => { document.title = 'Navya Studios login'; door(h('h1', 'Choose your login'), ...Object.entries(ROLE).map(([r, [t, s, i, n]]) => h('a.card.pick', { href: '#' + r }, ic(i), h('span', h('b', n), h('span.kind', t), h('span.sub', s)), ic('next'))), h('a.btn.line', { href: '/' }, 'Go to the website')) };
 const signIn = async (role, email, password, ticket) => { const { error } = await db.auth.signInWithPassword({ email, password }); if (error) throw Error(/invalid/i.test(error.message) ? 'The email or password is not right. If this is your first time, tap Create password.' : say(error));
   let m; try { m = await call('me') } catch (e) { await db.auth.signOut({ scope: 'local' }); throw Error(/log in again/.test(e.message) ? 'This login is switched off. Please call Navya Studios.' : say(e)) }
-  if (m.role != role) { await db.auth.signOut({ scope: 'local' }); throw Error('This email is for the ' + ROLE[m.role][0] + '. Please go back and choose it.') }
+  if (m.role != role) { await db.auth.signOut({ scope: 'local' }); throw Error('This email is for the ' + ROLE[m.role][0] + ' (' + ROLE[m.role][3] + '). Please go back and choose it.') }
   if (m.need && ticket) try { await call('otp', { code: ticket }); m.need = false } catch {}
   if (m.need) second(m); else await start(true) };
-const login = (role, mail = '') => { const [t] = ROLE[role]; document.title = t + ', Navya Studios'; const F = plain([field('Email', 'email', { type: 'email', required: true, value: mail, autocomplete: 'username', inputmode: 'email' }), ...pass('Password', 'password', 'current-password')], 'Log in', v => signIn(role, v.email.trim().toLowerCase(), v.password)), m = () => F.elements.email.value.trim();
-  door(back('Back', () => { location.hash = '' }), h('h1', t), F, h('div.two', btn('Create password', 'line', () => makePw(role, m(), 1)), btn('Forgot password', 'line', () => makePw(role, m()))), h('p.hint', role == 'owner' ? 'After the password, a code comes to your mail.' : 'First time here? Tap Create password. Use the mail you gave to Navya Studios.')) };
+const login = (role, mail = '') => { const [t, , , n] = ROLE[role]; document.title = n + ', ' + t + ', Navya Studios'; const F = plain([field('Email', 'email', { type: 'email', required: true, value: mail, autocomplete: 'username', inputmode: 'email' }), ...pass('Password', 'password', 'current-password')], 'Log in', v => signIn(role, v.email.trim().toLowerCase(), v.password)), m = () => F.elements.email.value.trim();
+  door(back('Back', () => { location.hash = '' }), h('div', h('h1', n), h('p.kind', t)), F, h('div.two', btn('Create password', 'line', () => makePw(role, m(), 1)), btn('Forgot password', 'line', () => makePw(role, m()))), h('p.hint', role == 'owner' ? 'After the password, a code comes to your mail.' : 'First time here? Tap Create password. Use the mail you gave to Navya Studios.')) };
 /* a code to the mail, then a new password. the same steps for the first password and a forgotten one */
 const makePw = (role, mail = '', first) => { const F = plain([field('Your email', 'email', { type: 'email', required: true, value: mail, autocomplete: 'username', inputmode: 'email' })], 'Send me a code', async v => { const e = v.email.trim().toLowerCase(); await call('code', { email: e, role }); typed(role, e) });
   door(back('Back', () => login(role, mail)), h('h1', first ? 'Create password' : 'Forgot password'), h('p', 'We send a code to your mail. Then you choose your password.'), F) };
 const typed = (role, email) => { const F = plain([codeBox(), h('input', { type: 'email', name: 'email', value: email, autocomplete: 'username', readonly: true, hidden: true }), ...pass('New password', 'password', 'new-password'), h('p.hint', '8 letters or numbers, or more. Do not share it with anyone.')], 'Save and log in', async v => { const r = await call('setpw', { email, role, code: v.code, password: v.password }); await signIn(role, email, v.password, r.ticket) });
-  door(back('Back', () => makePw(role, email)), h('h1', 'Check your mail'), h('p', 'If ' + email + ' is added to the ' + ROLE[role][0] + ', a code is there now. Look in Spam too. No code? Please ask Navya Studios to add your mail.'), F, again('code', { email, role })) };
+  door(back('Back', () => makePw(role, email)), h('h1', 'Check your mail'), h('p', 'If ' + email + ' is added to the ' + ROLE[role][3] + ', a code is there now. Look in Spam too. No code? Please ask Navya Studios to add your mail.'), F, again('code', { email, role })) };
 const again = (d, x) => btn('Send the code again', 'line', async () => { const r = await call(d, x); toast(r.sent === false ? 'Please wait one minute, then try again.' : 'Sent. Only the newest code works.') });
 /* the owner's second step */
 const second = async m => { const F = plain([codeBox()], 'Log in', async v => { await call('otp', { code: v.code }); await start(true) });
