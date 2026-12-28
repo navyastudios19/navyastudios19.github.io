@@ -35,3 +35,17 @@ dl{margin:0;display:grid;gap:0}dl div{display:flex;justify-content:space-between
 dialog{width:min(620px,100% - 24px);max-height:88vh;overflow:auto;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:#0c0708;color:inherit}dialog::backdrop{background:#000c}dialog img,dialog video{width:100%;max-height:70vh;object-fit:contain;border-radius:10px;display:block;margin-bottom:12px}
 @media(min-width:760px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.pics{grid-template-columns:repeat(4,minmax(0,1fr))}main{padding-top:32px}h1{font-size:32px}.cal button{aspect-ratio:1.5}nav{left:50%;right:auto;bottom:16px;transform:translateX(-50%);width:560px;border:1px solid var(--line);border-radius:20px}#toast{bottom:110px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.led .bh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:#080506;border-bottom:2px solid var(--red)}
+.led .bh img{height:62px;width:auto}
+.led .bh b{font-size:21px}
+.led:has(.pl){overflow-x:auto}
+.led .pl{font-size:14.5px}
+.led .pl th{background:#24181b;color:var(--ink);font-weight:650}
+.led .pl th,.led .pl td{padding:9px 7px;white-space:nowrap}
+.led .pl td:nth-child(2){white-space:normal;overflow-wrap:break-word}
+@media(max-width:419px){.led .pl{font-size:13.5px}.led .pl th,.led .pl td{padding:9px 6px}}
+.led .pl :is(th,td):nth-child(n+3){text-align:right;font-weight:600}
+.led .pl small{display:block;color:var(--mute);font-size:13px}
+.led .pl+.bill{border-top:1px solid var(--line)}
+.pf{display:grid;gap:12px}

@@ -1,6 +1,6 @@
 {
 const $=s=>document.querySelector(s),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-/* what the owner changed in the owner panel: kept in #own, laid over the content file before anything is drawn */
+/* what the admin changed in the admin panel: kept in #own, laid over the content file before anything is drawn */
 const ROOT={CONTACT,REEL,MORE,SERVICES,GALLERY,TEAM,REVIEWS,NEWS,SITE,OFFERS};const OWN=window.SITE_OWN||{};
 for(const [k,v] of Object.entries(OWN)){const o=ROOT[k];if(!o||!v)continue;if(Array.isArray(o))o.splice(0,o.length,...v);else{for(const x in o)delete o[x];Object.assign(o,v)}}
 $('#top p').textContent=SITE.line;if($('#top img').getAttribute('src')!=SITE.photo){$('#top img').src=SITE.photo}if($('#top source').getAttribute('srcset')!=SITE.laptop)$('#top source').srcset=SITE.laptop;LINKS[3][3]='Five portfolios, '+SERVICES.reduce((n,s)=>n+s.list.length,0)+' services';
@@ -140,8 +140,8 @@ draw=()=>{const q=I.value,L=look(q);B.replaceChildren();if(!q.trim())B.append(mk
  (L.length?L:X.filter(x=>/^(Book a shoot|Contact)$/.test(x.t))).forEach((x,i)=>{const a=mk('a',i||!q.trim()?'':'at'),t=mk('span');a.href=x.href;if(x.img){const m=mk('img');m.src=x.img;m.alt='';m.loading='lazy';a.append(m)}else{const c=mk('span');c.append(ic('M9 5l7 7-7 7'));a.append(c)}t.append(mk('b','',x.t),mk('small','',x.sub));a.append(t);
  a.addEventListener('click',e=>{D.close();if(x.run){e.preventDefault();e.stopPropagation();x.run();return}if(x.href=='#reel'){e.preventDefault();if($('#home').hidden){location.hash='top'}setTimeout(()=>hit($('#reel')),300)}if(x.at){setTimeout(()=>hit($(x.at)),420);setTimeout(()=>{const y=$(x.at);if(y&&y.getBoundingClientRect().top>innerHeight)hit(y)},1100)}});B.append(a)})};
 $('#sb').onclick=()=>{I.value='';draw();D.showModal();I.focus()};I.oninput=draw;I.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();B.querySelector('a')?.click()}}}
-/* website control: only for the owner, opened from the owner login */
-if(new URLSearchParams(location.search).has('edit')){const D=$('#owner'),B=D.querySelector('.bd'),js=f=>new Promise((y,n)=>{const s=mk('script');s.src=f;s.onload=y;s.onerror=n;document.head.append(s)}),out=()=>location.replace('/login/#owner');
+/* website control: only for the admin, opened from the admin login */
+if(new URLSearchParams(location.search).has('edit')){const D=$('#owner'),B=D.querySelector('.bd'),js=f=>new Promise((y,n)=>{const s=mk('script');s.src=f;s.onload=y;s.onerror=n;document.head.append(s)}),out=()=>location.replace('/login/#admin');
 (async()=>{D.showModal();B.replaceChildren(mk('p','','Opening…'));try{if(!window.TESTDB)await js('login/supabase.js');const db=window.TESTDB||supabase.createClient(SITE_DB[0],SITE_DB[1]),{data:{session}}=await db.auth.getSession();if(!session)return out();const {data,error}=await db.from('people').select('*').eq('user_id',session.user.id);if(error)throw error;if(!data[0]||data[0].role!='owner')return out();await js('owner.js?v=1b2d893f');OWNER({box:B,dialog:D,db,ROOT,mk});D.addEventListener('close',()=>location.href='/login/#/home')}catch{B.replaceChildren(mk('p','','It did not open. Check your internet, close this and try again.'))}})()}
 document.querySelectorAll('.sheet').forEach(d=>{d.querySelector('.x').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target==d)d.close()})});
 /* header and dialogs */
