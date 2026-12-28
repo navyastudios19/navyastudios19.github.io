@@ -33,6 +33,8 @@ header img{width:104px;height:auto}header nav{display:flex;gap:30px;align-items:
 #news li{padding:20px 0;border-bottom:1px solid #ffffff24}#news i{display:inline-block;margin-bottom:8px;padding:2px 11px;border-radius:99px;background:var(--red);color:#000;font:640 13px/1.6 Archivo,Arial,sans-serif}#news b{display:block;font-size:20px;line-height:1.3;font-weight:620}#news p{margin-top:5px;color:#ddd4d6;white-space:pre-line}#news .of{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;margin-top:14px;border-radius:14px;background:#000}#news .btn{margin-top:26px;width:100%}
 .fd{animation:fd 2.6s ease-out}@keyframes fd{0%,70%{outline:3px solid var(--red);outline-offset:4px}100%{outline:3px solid #0000;outline-offset:10px}}
 #menu a[href="/login/"]{border:0;padding:20px 0 0;font:600 17px/1.4 Archivo,Arial,sans-serif;text-transform:none;color:#d9cdd0}#menu{padding-top:88px!important}#menu a:not([href="/login/"]){font-size:clamp(30px,min(13.4vw,6.5vh),88px)!important;padding:7px 0 10px!important}#ob span{display:none}@media(min-width:1180px){#ob{gap:7px}#ob span{display:inline;font-weight:500}#ob .ic{width:20px;height:20px}}
+/* nothing empty shows while the words load */
+.wt #home>*:not(#top),.wt #booking,.wt #contact,.wt footer{visibility:hidden}
 /* first screen */
 #top{position:relative;height:100svh;min-height:620px;max-height:1200px;padding:0 var(--g) var(--hp);display:flex;flex-direction:column;justify-content:flex-end;overflow:clip}
 #top .ph{position:absolute;inset:52px 0 auto;aspect-ratio:1086/1448;max-height:calc(100% - 52px);overflow:hidden;-webkit-mask:linear-gradient(#0000,#000 13%,#000 80%,#0000);mask:linear-gradient(#0000,#000 13%,#000 80%,#0000)}#top img{width:100%;height:100%;object-fit:cover;object-position:50% 0}#top .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 47%,#00000094 61%,#000000ba 76%)}
@@ -223,6 +225,6 @@ footer{padding:0 var(--g) 40px;display:grid;justify-items:center;gap:34px}footer
 <dialog id="owner" class="sheet" aria-labelledby="oh"><div class="hd"><h3 id="oh">Website control</h3><button class="x">Close</button></div><div class="bd"></div></dialog>
 <dialog id="serv" aria-labelledby="sh"><div class="top"><h3 id="sh">Choose a service</h3><button type="button" class="x">Close</button></div><div class="ls"></div></dialog>
 <dialog id="view" aria-label="Picture"><button>Close</button><div style="height:100%"></div></dialog>
-<script src="content.js?v=046c661f"></script>
-<script src="boot.js?v=046c661f"></script>
+<script src="content.js?v=3616fd79"></script>
+<script src="boot.js?v=3616fd79"></script>
 </body></html>
