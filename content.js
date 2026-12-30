@@ -12,7 +12,7 @@
 /* instagram: the username that the icon opens. instagramNames: what the contact row shows; each one is a link, and spaces are only for show */
 /* instagram: the username that the icon opens. instagramNames: what the contact row shows; each one is a link, and spaces are only for show */
 /* instagram: the username that the icon opens. instagramNames: what the contact row shows; each one is a link, and spaces are only for show */
-const CONTACT={whatsapp:'917893216213',phone:'+91 78932 16213',email:'navyastudios19@gmail.com',address:'',area:'Hyderabad. We come to you across Andhra Pradesh, Telangana and Mumbai city.',instagram:'navyastudios',instagramNames:['@navyastudios','@n studios'],youtube:''};
+const CONTACT={whatsapp:'917893216213',phone:'+91 78932 16213',email:'navyastudios19@gmail.com',address:'',area:'Hyderabad',instagram:'navyastudios',instagramNames:['@navyastudios','@n studios'],youtube:''};
 
 const REEL={src:'',video:'',title:'Show*reel*',line:'Our best films in one minute'};
 
